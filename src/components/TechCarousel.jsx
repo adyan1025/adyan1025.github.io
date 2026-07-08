@@ -25,6 +25,8 @@ import {
   SiPostgresql,
   SiTypescript,
   SiTailwindcss,
+  SiAnsible,
+  SiTerraform,
 } from "react-icons/si";
 
 function TechCarousel() {
@@ -47,6 +49,8 @@ function TechCarousel() {
     <FaBootstrap />,
     <SiTailwindcss />,
     <SiKubernetes />,
+    <SiAnsible />,
+    <SiTerraform />
     ];
 
   const items = [...techStack, ...techStack];
