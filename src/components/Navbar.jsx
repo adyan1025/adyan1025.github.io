@@ -10,6 +10,7 @@ function Navbar() {
     const refs = {
         home: useRef(null),
         experience: useRef(null),
+        projects: useRef(null),
         resume: useRef(null),
         contact: useRef(null),
     };
@@ -27,6 +28,7 @@ function Navbar() {
     useEffect(() => {
         const sections = [
             { id: "experience", name: "experience" },
+            { id: "projects", name: "projects" },
         ];
 
         const observers = sections.map(({ id, name }) => {
@@ -36,8 +38,6 @@ function Navbar() {
                 ([entry]) => {
                     if (entry.isIntersecting) {
                         setActive(name);
-                    } else if (!entry.isIntersecting && name === "experience") {
-                        setActive("home");
                     }
                 },
                 { threshold: 0.3 }
@@ -46,7 +46,19 @@ function Navbar() {
             return observer;
         });
 
-        return () => observers.forEach((obs) => obs?.disconnect());
+        const topObserver = new IntersectionObserver(
+            ([entry]) => {
+                if (entry.isIntersecting) setActive("home");
+            },
+            { threshold: 0.5 }
+        );
+        const introEl = document.getElementById("home");
+        if (introEl) topObserver.observe(introEl);
+
+        return () => {
+            observers.forEach((obs) => obs?.disconnect());
+            topObserver.disconnect();
+        };
     }, []);
 
     const handleNavClick = (section) => {
@@ -90,14 +102,15 @@ function Navbar() {
                     <h3>experience</h3>
                 </li>
 
-                <li>
-                    <a
-                        href="https://github.com/adyan1025"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-                        <h3>projects</h3>
-                    </a>
+                <li
+                    ref={refs.projects}
+                    className={active === "projects" ? "active" : "inactive"}
+                    onClick={() => {
+                        handleNavClick("projects");
+                        document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" });
+                    }}
+                >
+                    <h3>projects</h3>
                 </li>
 
                 <li>
