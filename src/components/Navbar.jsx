@@ -24,6 +24,31 @@ function Navbar() {
         }
     }, [active]);
 
+    useEffect(() => {
+        const sections = [
+            { id: "experience", name: "experience" },
+        ];
+
+        const observers = sections.map(({ id, name }) => {
+            const el = document.getElementById(id);
+            if (!el) return null;
+            const observer = new IntersectionObserver(
+                ([entry]) => {
+                    if (entry.isIntersecting) {
+                        setActive(name);
+                    } else if (!entry.isIntersecting && name === "experience") {
+                        setActive("home");
+                    }
+                },
+                { threshold: 0.3 }
+            );
+            observer.observe(el);
+            return observer;
+        });
+
+        return () => observers.forEach((obs) => obs?.disconnect());
+    }, []);
+
     const handleNavClick = (section) => {
         setActive(section);
         setMobileMenuOpen(false);
