@@ -1,16 +1,27 @@
 import { motion } from "framer-motion";
+import { FaGithub, FaBook, FaLink } from "react-icons/fa";
 
-function ProjectCard({ name, description, thumbnail, link, delay = 0 }) {
+function getLinkIcon(url) {
+  if (url.includes("github.com")) return <FaGithub />;
+  else if (url.includes("dl.acm.org")) return <FaBook />;
+  return <FaLink />;
+}
+
+function ProjectCard({ name, description, thumbnail, links = [], delay = 0 }) {
+  const variants = {
+    hidden: { opacity: 0, y: 30 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.01, delay } },
+    hover: { scale: 1.03, y: -3, transition: { duration: 0.2, ease: "easeOut" } },
+  };
+
   return (
-    <motion.a
-      href={link}
-      target="_blank"
-      rel="noopener noreferrer"
+    <motion.div
       className="project-card"
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      variants={variants}
+      initial="hidden"
+      whileInView="visible"
+      whileHover="hover"
       viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.5, delay }}
     >
       <div className="project-thumbnail">
         {thumbnail ? (
@@ -23,7 +34,23 @@ function ProjectCard({ name, description, thumbnail, link, delay = 0 }) {
         <h3 className="project-name">{name}</h3>
         <p className="project-description">{description}</p>
       </div>
-    </motion.a>
+      {links.length > 0 && (
+        <div className="project-links">
+          {links.map(({ url, label }) => (
+            <a
+              key={url}
+              href={url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="project-link"
+            >
+              {getLinkIcon(url)}
+              <span>{label}</span>
+            </a>
+          ))}
+        </div>
+      )}
+    </motion.div>
   );
 }
 
