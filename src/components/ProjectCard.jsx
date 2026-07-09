@@ -9,9 +9,9 @@ function getLinkIcon(url) {
 
 function ProjectCard({ name, description, thumbnail, links = [], delay = 0 }) {
   const variants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.01, delay } },
-    hover: { scale: 1.03, y: -3, transition: { duration: 0.2, ease: "easeOut" } },
+    hidden: { opacity: 0, y: 20 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.4, ease: "easeOut", delay } },
+    hover: { scale: 1.03, transition: { duration: 0.2, ease: "easeOut" } },
   };
 
   return (
