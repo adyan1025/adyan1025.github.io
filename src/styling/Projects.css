@@ -40,7 +40,7 @@
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  transition: border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+
   box-shadow: 0 0 18px 2px rgba(255, 115, 115, 0.15);
 }
 

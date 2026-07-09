@@ -36,7 +36,7 @@ const projects = [
   },
   {
     name: "computing curriculum paper",
-    description: "Research paper on the hidden curriculum in computer science on TikTok, published at SIGCSE 2026",
+    description: "Research paper on the hidden curriculum in computer science on TikTok, published at SIGCSE 2026.",
     thumbnail: Paper,
     links: [
       { url: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=i14wBbMAAAAJ&citation_for_view=i14wBbMAAAAJ:u5HHmVD_uO8C"},
