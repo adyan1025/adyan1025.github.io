@@ -4,7 +4,7 @@ import RedUnderline from '../assets/red-underline.png'
 
 function Intro() {
     return(
-        <div className="intro">
+        <div id="home" className="intro">
             <div className='intro-text'>
                 <header>
                     <div className='h1-with-underline'>
