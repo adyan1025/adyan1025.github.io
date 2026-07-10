@@ -12,12 +12,12 @@ import {
 } from "react-icons/fa";
 
 const socials = [
+  { icon: FaEnvelope, href: "mailto:ac@adyan.dev" },
   { icon: FaGithub,   href: "https://github.com/adyan1025" },
-  { icon: FaEnvelope, href: "mailto:placeholder@email.com" },
-  { icon: FaLinkedin, href: "https://linkedin.com/in/placeholder" },
-  { icon: FaYoutube,  href: "https://youtube.com/@placeholder" },
-  { icon: FaDiscord,  href: "https://discord.com/users/placeholder" },
-  { icon: FaTwitter,  href: "https://twitter.com/placeholder" },
+  { icon: FaLinkedin, href: "https://linkedin.com/in/adyan-chowdhury" },
+  { icon: FaYoutube,  href: "https://youtube.com/@adyan1025" },
+  { icon: FaDiscord,  href: "https://discord.com/users/adyan2510" },
+  { icon: FaTwitter,  href: "https://twitter.com/adyan_irl" },
 ];
 
 function Intro() {
