@@ -29,6 +29,7 @@ function Navbar() {
         const sections = [
             { id: "experience", name: "experience" },
             { id: "projects", name: "projects" },
+            { id: "contact", name: "contact" },
         ];
 
         const observers = sections.map(({ id, name }) => {
@@ -113,20 +114,15 @@ function Navbar() {
                     <h3>projects</h3>
                 </li>
 
-                <li>
-                    <a
-                        href={`${import.meta.env.BASE_URL}resume.pdf`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-                        <h3>resume</h3>
-                    </a>
-                </li>
-
-                <li>
-                    <a href="mailto:ac@adyan.dev">
-                        <h3>contact</h3>
-                    </a>
+                <li
+                    ref={refs.contact}
+                    className={active === "contact" ? "active" : "inactive"}
+                    onClick={() => {
+                        handleNavClick("contact");
+                        document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+                    }}
+                >
+                    <h3>contact</h3>
                 </li>
 
                 <div className="underline" style={underlineStyle}></div>

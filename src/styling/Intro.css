@@ -4,7 +4,7 @@
     align-items: center;
     flex-direction: row;
     gap: 2rem;
-    padding: 1rem;
+    padding: 0rem 1rem;
 }
 
 .intro .intro-text {
@@ -38,6 +38,63 @@
 .intro .intro-text h3 {
     max-width: 45rem;
     line-height: 1.5;
+}
+
+.intro-resume-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #C4C4C4;
+    opacity: 0.5;
+    border: 0.0625rem solid rgba(196, 196, 196, 0.3);
+    border-radius: 0.375rem;
+    padding: 0.375rem 0.875rem;
+    background-image: none;
+    background-size: unset;
+    transition: color 0.2s ease, opacity 0.2s ease, border-color 0.2s ease;
+}
+
+.intro-resume-btn:hover {
+    color: #FF7373;
+    opacity: 1;
+    border-color: rgba(255, 115, 115, 0.5);
+    background-size: unset;
+}
+
+.intro-resume-icon {
+    font-size: 0.75rem;
+}
+
+.intro-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.intro-social-link {
+    color: #C4C4C4;
+    opacity: 0.5;
+    font-size: 1.2rem;
+    background-image: none;
+    background-size: unset;
+    transition: color 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
+}
+
+.intro-social-link:hover {
+    color: #FF7373;
+    opacity: 1;
+    transform: translateY(-2px);
+    background-size: unset;
+}
+
+.socials {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
 }
 
 @media (max-width: 768px) {

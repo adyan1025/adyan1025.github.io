@@ -8,6 +8,7 @@ import MouseFollower from "./components/MouseFollower";
 import TechCarousel from "./components/TechCarousel";
 import Experience from "./sections/Experience";
 import Projects from "./sections/Projects";
+import Contact from "./sections/Contact";
 
 const sectionAnimation = {
   initial: { opacity: 0, y: 50 },
@@ -42,12 +43,16 @@ function App() {
         <TechCarousel />
       </motion.div>
 
-      <div>
+      <motion.div {...sectionAnimation}>
         <Experience />
-      </div>
+      </motion.div>
 
       <motion.div {...sectionAnimation}>
         <Projects />
+      </motion.div>
+
+      <motion.div {...sectionAnimation}>
+        <Contact />
       </motion.div>
     </>
   );

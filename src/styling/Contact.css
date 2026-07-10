@@ -1,0 +1,46 @@
+.contact-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2rem 0 1rem;
+  border-top: 0.0625rem solid rgba(196, 196, 196, 0.1);
+  margin-top: auto;
+}
+
+.contact-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  opacity: 0.4;
+  font-size: 0.9rem;
+  color: #C4C4C4;
+}
+
+.contact-icons {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.contact-icon-link {
+  color: #C4C4C4;
+  opacity: 0.5;
+  font-size: 1.2rem;
+  background-image: none;
+  background-size: unset;
+  transition: color 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
+}
+
+.contact-icon-link:hover {
+  color: #FF7373;
+  opacity: 1;
+  transform: translateY(-2px);
+  background-size: unset;
+}
+
+@media (max-width: 768px) {
+  .contact-footer {
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+}
