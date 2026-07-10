@@ -6,6 +6,7 @@ function Navbar() {
     const [active, setActive] = useState("home");
     const [underlineStyle, setUnderlineStyle] = useState({});
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+    const isNavigating = useRef(false);
 
     const refs = {
         home: useRef(null),
@@ -37,7 +38,7 @@ function Navbar() {
             if (!el) return null;
             const observer = new IntersectionObserver(
                 ([entry]) => {
-                    if (entry.isIntersecting) {
+                    if (entry.isIntersecting && !isNavigating.current) {
                         setActive(name);
                     }
                 },
@@ -49,7 +50,7 @@ function Navbar() {
 
         const topObserver = new IntersectionObserver(
             ([entry]) => {
-                if (entry.isIntersecting) setActive("home");
+                if (entry.isIntersecting && !isNavigating.current) setActive("home");
             },
             { threshold: 0.5 }
         );
@@ -65,6 +66,8 @@ function Navbar() {
     const handleNavClick = (section) => {
         setActive(section);
         setMobileMenuOpen(false);
+        isNavigating.current = true;
+        setTimeout(() => { isNavigating.current = false; }, 1000);
     };
 
     return (
