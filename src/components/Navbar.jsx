@@ -69,7 +69,7 @@ function Navbar() {
 
     return (
         <nav>
-            <div className="logo">
+            <div className="logo" style={{ cursor: "pointer" }} onClick={() => { handleNavClick("home"); window.scrollTo({ top: 0, behavior: "smooth" }); }}>
                 <FaCloud />
                 <h3>adyan chowdhury</h3>
             </div>
