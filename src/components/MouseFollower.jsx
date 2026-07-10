@@ -39,7 +39,7 @@ export default function MouseFollower() {
   };
 
   return (
-    <div style={base}>
+    <div className="mouse-follower" style={base}>
       {/* circle */}
       <div style={{
         position: "absolute",
